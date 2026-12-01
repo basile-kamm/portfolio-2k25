@@ -194,6 +194,7 @@
   align-items: flex-end;
   height: 100%;
   padding-bottom: 4vw;
+
 }
 .banner-text {
   // text-transform: uppercase;
@@ -201,9 +202,21 @@
   font-weight: 300;
   line-height: 95%; /* 22.25px */
   text-align: right;
+  position: relative;
 
   i {
     font-weight: 500;
+  }
+
+  &::after {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: $dark;
+    opacity: 0.3;
+    filter: blur(8px);
   }
 }
 

@@ -190,10 +190,12 @@
     --screen-y: 0.5472;
     --screen-w: 0.265;
     --screen-rot: 2.25deg;
-  }
 
-  .selected-background-img {
-    @include responsive-bg("../asset/img/forest-mobile.png", (1018));
+    // Same specificity as the desktop rule, otherwise forest-desktop.png wins
+    // and the trailer (placed from the mobile --screen-* values) misses the TV
+    .selected-background-img {
+      @include responsive-bg("../asset/img/forest-mobile.png", (1018));
+    }
   }
 
   .selected-works-title {
@@ -216,6 +218,7 @@
   }
 
   .selected-work-topics {
+    display: none;
     font-size: 24px;
     gap: 12px;
 
@@ -233,6 +236,7 @@
 
   .selected-work {
     margin-bottom: 12px;
+    padding-bottom: 12px;
     background: linear-gradient(
       0deg,
       rgba(0, 0, 0, 0.4) 0%,
