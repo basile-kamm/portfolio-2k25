@@ -1,5 +1,3 @@
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
 // Banner mouse-follow effect: each layer drifts slightly toward the cursor,
 // front layers more than back ones. The per-layer depth lives in CSS
 // (--depth in _banner.scss); this module only feeds --mouse-x / --mouse-y
@@ -68,15 +66,15 @@ document.addEventListener("DOMContentLoaded", () => {
     setTarget(0, 0);
   }
 
-  // Only follow the mouse while the banner is on screen
-  ScrollTrigger.create({
-    trigger: ".parallax-container",
-    start: "top top",
-    end: "bottom top",
-    onToggle: (self) => {
-      bannerActive = self.isActive;
-    },
-  });
+  // Only follow the mouse while the banner is on screen. Observed directly
+  // (not with a ScrollTrigger on the pinned .parallax-container, which never
+  // turned back on when scrolling up): parallax.js hides the banner with
+  // display:none at the end of the scroll animation and shows it again on the
+  // way back, which this observer sees both ways.
+  new IntersectionObserver(([entry]) => {
+    bannerActive = entry.isIntersecting;
+    if (!bannerActive) setTarget(0, 0); // Back to neutral while away
+  }).observe(banner);
 
   if (canUseEffect.matches) enable();
   canUseEffect.addEventListener("change", (e) => (e.matches ? enable() : disable()));

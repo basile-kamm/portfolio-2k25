@@ -6,6 +6,14 @@ import { playGlitch } from "./glitch";
 // How much faster the project detail closes than it opens (2 = twice as fast)
 const DETAIL_CLOSE_SPEED = 1.5;
 
+// Mobile / touch screens: no hover, so the per-project trailers are never
+// shown (only the showreel is). Remove them before anything can load them.
+// Top-level, not in DOMContentLoaded: module scripts run once the DOM is
+// parsed, so this happens before videos.js swaps videos for Vimeo iframes.
+if (window.matchMedia("(max-width: 767px), (hover: none)").matches) {
+  document.querySelectorAll(".selected-trailer").forEach((t) => t.remove());
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   const selectedWorks = document.querySelectorAll(".selected-work");
   // Looked up on demand: a trailer <video> may be swapped for its Vimeo
